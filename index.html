@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anshu ♡ | A Little World of Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100a10;
+  --wine: #64283f;
+  --rose: #d68b9f;
+  --gold: #d9b77e;
+  --cream: #f7e9df;
+  --muted: #bba5aa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 20%, #64283f35, transparent 50%),
+    radial-gradient(ellipse at 85% 80%, #9a536326, transparent 50%);
+  pointer-events: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  bottom: -30px;
+  color: #d68b9f;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  15% { opacity: .6; }
+  85% { opacity: .4; }
+  100% { transform: translateY(-110vh) rotate(180deg); opacity: 0; }
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(25px) scale(.98);
+  transition: opacity .8s ease, transform .8s ease, visibility .8s;
+  overflow-y: auto;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.content {
+  width: min(680px, 100%);
+  text-align: center;
+  padding: 45px 30px;
+  position: relative;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 27px;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--rose);
+}
+
+.hero-title {
+  font-size: clamp(55px, 10vw, 95px);
+  line-height: .95;
+  margin-bottom: 22px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+.gold-line {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px auto;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.main-btn {
+  background: linear-gradient(120deg, #d8a2ac, #a55d78);
+  color: #241019;
+  padding: 15px 32px;
+  border-radius: 2px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: .4s;
+  margin-top: 30px;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #d68b9f35;
+}
+
+.envelope-wrap {
+  width: 245px;
+  height: 165px;
+  margin: 35px auto 20px;
+  position: relative;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #8d455e;
+  border-radius: 3px;
+  box-shadow: 0 20px 60px #0008;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #b76a80, #6d3048);
+  clip-path: polygon(0 0, 50% 58%, 100% 0);
+  transform-origin: top;
+  transition: transform .9s ease;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(40deg, #78354e, #a95b74);
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+  z-index: 2;
+}
+
+.letter-inside {
+  position: absolute;
+  width: 85%;
+  height: 125px;
+  background: #f4e3da;
+  color: #67384a;
+  left: 7.5%;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Great Vibes';
+  font-size: 35px;
+  transition: transform 1s ease;
+  z-index: 1;
+}
+
+.seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #d6ad75;
+  color: #633346;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transition: .5s;
+}
+
+.envelope-wrap.open .envelope::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope-wrap.open .letter-inside {
+  transform: translateY(-85px);
+  z-index: 4;
+}
+
+.envelope-wrap.open .seal {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(0);
+}
+
+.letter-card {
+  background: linear-gradient(145deg, #21131d, #170e17);
+  border: 1px solid #d9b77e40;
+  padding: clamp(25px, 6vw, 55px);
+  text-align: left;
+  position: relative;
+  box-shadow: 0 20px 90px #0005;
+}
+
+.letter-card::before {
+  content: "♡";
+  position: absolute;
+  right: 22px;
+  top: 15px;
+  color: #d9b77e;
+  font-size: 28px;
+}
+
+.letter-card p {
+  color: #d7c0c3;
+  font-size: 14px;
+  line-height: 2.1;
+  margin: 15px 0;
+  font-weight: 300;
+}
+
+.letter-card .opening {
+  font-family: 'Cormorant Garamond';
+  font-size: 30px;
+  color: var(--rose);
+  font-style: italic;
+}
+
+.signature {
+  font-family: 'Great Vibes';
+  font-size: 37px;
+  color: var(--gold);
+  text-align: right;
+  margin-top: 28px;
+}
+
+.section-title {
+  font-size: clamp(43px, 8vw, 65px);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+.body-text {
+  color: #c7b1b8;
+  font-size: 14px;
+  line-height: 2.2;
+  font-weight: 300;
+}
+
+.memory-card {
+  border: 1px solid #d9b77e40;
+  padding: 27px;
+  margin: 18px 0;
+  text-align: left;
+  background: #ffffff05;
+  transition: .4s;
+}
+
+.memory-card:hover {
+  border-color: var(--rose);
+  transform: translateX(5px);
+  background: #d68b9f09;
+}
+
+.memory-number {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.memory-card h3 {
+  font-family: 'Cormorant Garamond';
+  font-size: 27px;
+  font-weight: 400;
+  margin: 12px 0;
+  color: #edc9d1;
+}
+
+.memory-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin: 35px 0;
+}
+
+.time-box {
+  border: 1px solid #d9b77e45;
+  width: 83px;
+  padding: 18px 5px;
+  background: #ffffff06;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond';
+  font-size: 34px;
+  color: var(--rose);
+  font-weight: 400;
+}
+
+.time-box span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.quote {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-size: clamp(23px, 5vw, 35px);
+  color: #e9c6d0;
+  line-height: 1.55;
+  margin: 30px 0;
+}
+
+.photo-frame {
+  width: min(290px, 100%);
+  height: 340px;
+  margin: 30px auto;
+  border: 1px solid #d9b77e75;
+  padding: 9px;
+  background: #ffffff05;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #482337, #20101e);
+  color: var(--rose);
+  font-family: 'Cormorant Garamond';
+  font-size: 27px;
+  gap: 12px;
+}
+
+.nav {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  z-index: 15;
+}
+
+.nav button {
+  background: #ffffff0b;
+  color: var(--cream);
+  border: 1px solid #d9b77e50;
+  padding: 12px 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.nav button:hover {
+  background: #d68b9f;
+  color: #1b0c15;
+}
+
+.nav .hidden { display: none; }
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  width: 0%;
+  transition: width .7s;
+  z-index: 20;
+}
+
+.page-number {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  color: #cba9ad;
+  font-size: 10px;
+  letter-spacing: 3px;
+  z-index: 15;
+}
+
+.birthday-big {
+  font-family: 'Cormorant Garamond';
+  font-size: clamp(70px, 14vw, 120px);
+  line-height: .9;
+  color: #edc2ce;
+}
+
+.final-heart {
+  font-size: 65px;
+  color: var(--rose);
+  animation: heartbeat 1.5s infinite;
+  display: block;
+  margin: 25px;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: reveal .9s forwards;
+}
+
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.small-note {
+  color: #a88e97;
+  font-size: 11px;
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+@media(max-width:480px) {
+  .content { padding: 35px 10px 75px; }
+  .countdown { gap: 6px; }
+  .time-box { width: 68px; padding: 14px 3px; }
+  .time-box strong { font-size: 27px; }
+  .nav { bottom: 12px; }
+  .nav button { padding: 11px 17px; }
+  .letter-card { padding: 28px 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+<div id="particles"></div>
+<div class="progress" id="progress"></div>
+<div class="page-number" id="pageNumber">01 / 09</div>
+
+<!-- PAGE 1: INTRO -->
+
+<section class="screen active" id="page1">
+ <div class="content">
+  <div class="eyebrow reveal">A little universe • Made with love</div>
+  <h1 class="hero-title reveal">For <span class="script">Anshu</span></h1>
+  <div class="gold-line"></div>
+  <p class="subtitle reveal">SOME PEOPLE ARE NOT JUST MET.</p>
+  <p class="subtitle reveal">THEY BECOME A PART OF YOUR STORY.</p>
+
+  <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+   <div class="envelope"></div>
+   <div class="letter-inside">For my favourite person ♡</div>
+   <div class="seal">♥</div>
+  </div>
+
+  <p class="small-note">A little surprise is waiting inside...</p>
+  <button class="main-btn" onclick="openEnvelope()">OPEN YOUR LETTER ↗</button>
+ </div>
+</section>
+
+<!-- PAGE 2: COUNTDOWN -->
+
+<section class="screen" id="page2">
+ <div class="content">
+  <div class="eyebrow">The day I've been waiting for</div>
+  <h2 class="section-title">Someone special<br><span class="script">was born.</span></h2>
+  <p class="body-text">Aur woh special person koi aur nahi, tum ho Anshu.</p>
+
+  <div class="gold-line"></div>
+
+  <p class="small-note">COUNTING DOWN TO YOUR SPECIAL DAY</p>
+
+  <div class="countdown">
+   <div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+   <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+   <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+   <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+
+  <p class="quote" id="countdownMessage">The world got a little more beautiful because you were born.</p>
+ </div>
+</section>
+
+<!-- PAGE 3: OUR STORY -->
+
+<section class="screen" id="page3">
+ <div class="content">
+  <div class="eyebrow">Chapter I • Where it all began</div>
+  <h2 class="section-title">Our little<br><span class="script">beginning.</span></h2>
+
+  <div class="memory-card">
+   <span class="memory-number">01 — THE FIRST REQUEST</span>
+   <h3>Ek random game request...</h3>
+   <p>Pata nahi tumhe yaad hai ya nahi, but hamari story ki beginning ek game se hui thi. Maine tumhe request bheji thi, aur tumne accept kar li. Us waqt mujhe bilkul idea nahi tha ki ek chhota sa accept button meri life ki itni special story ka beginning ban jayega.</p>
+  </div>
+
+  <div class="memory-card">
+   <span class="memory-number">02 — THE INSTAGRAM ID</span>
+   <h3>Thodi si himmat...</h3>
+   <p>Kuch din baad maine tumse Instagram ID maangi, aur tumne de di. Honestly, us waqt mujhe samajh hi nahi aa raha tha ki tumse baat kaise karun. Itni si baat bhi mere liye kitni badi thi, shayad tumhe kabhi pata nahi chalega.</p>
+  </div>
+
+  <div class="memory-card">
+   <span class="memory-number">03 — SOMETHING CHANGED</span>
+   <h3>And then, there was you.</h3>
+   <p>Slowly conversations badhne lagi, aur ek stranger dheere-dheere meri favourite notification, meri favourite person ban gayi. Kab friendship ne itni special feeling le li, pata hi nahi chala.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 4: THE CHATGPT STORY -->
+
+<section class="screen" id="page4">
+ <div class="content">
+  <div class="eyebrow">Chapter II • A little embarrassing confession</div>
+  <h2 class="section-title">Guess what I<br><span class="script">never told you?</span></h2>
+
+  <div class="letter-card">
+   <p class="opening">Okay, ek confession hai...</p>
+
+   <p>
+    Tumhe pata hai, jab main tumse pehli baar baat karna chahta tha na, mujhe genuinely samajh nahi aata tha ki kya bolun, kaise conversation start karun, kaise tumse comfortably baat karun.
+   </p>
+
+   <p>
+    Aur phir maine ek funny kaam kiya. Sirf tumse baat karne ke liye main ChatGPT se practice karne laga. Hehehe... I know, thoda embarrassing hai, I knowww. 😭
+   </p>
+
+   <p>
+    But us waqt mere liye woh sab worth it tha, kyunki main bas tumse baat karna chahta tha. I didn't want to mess up a conversation with someone I genuinely wanted to know.
+   </p>
+
+   <p>
+    So yeah, behind those normal-looking messages, there was someone who was actually thinking a lot before typing even one simple sentence.
+   </p>
+
+   <p>
+    Aur aaj sochta hoon toh hasi aati hai ki jis conversation ko start karne ke liye itni practice ki thi, woh insaan aaj meri life ka itna important part ban chuka hai.
+   </p>
+
+   <p class="opening">You were worth every awkward attempt. ♡</p>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 5: DEEP LOVE LETTER -->
+
+<section class="screen" id="page5">
+ <div class="content">
+  <div class="eyebrow">Chapter III • A letter from my heart</div>
+  <h2 class="section-title">Dear <span class="script">Anshu...</span></h2>
+
+  <div class="letter-card">
+   <p class="opening">Meri favourite person,</p>
+
+   <p>
+    Kabhi-kabhi mujhe lagta hai ki words kitne chhote hain kuch feelings express karne ke liye. Main tumhe jitna important maanta hoon, jitni special tum meri life mein ho, shayad main kabhi properly explain hi nahi kar paunga.
+   </p>
+
+   <p>
+    Tum meri life mein sirf ek girlfriend banke nahi aayi. Tum woh person ban gayi jisse main apni random baatein share karna chahta hoon, jiske messages ka wait rehta hai, jiske saath normal si conversation bhi din ka favourite part ban jaati hai.
+   </p>
+
+   <p>
+    I don't need every day to be perfect. Mujhe bas itna chahiye ki hum ek dusre ko samajhne ki koshish karte rahein. Kabhi arguments honge, kabhi misunderstandings, kabhi mood off hoga, but I hope hum silence se zyada communication choose karein aur ego se zyada ek dusre ki feelings.
+   </p>
+
+   <p>
+    Main tumhe kisi perfect person ki tarah nahi dekhta. I want to know the real you — tumhari silly side, tumhara childish behaviour, tumhari random talks, tumhare dreams, tumhari insecurities, tumhari happiness aur woh saari little things jo tumhe YOU banati hain.
+   </p>
+
+   <p>
+    Tumhe har waqt strong banne ki zarurat nahi hai. You can have bad days, you can be confused, you can be imperfect. I don't want you to feel like you have to pretend around me.
+   </p>
+
+   <p class="quote">
+    "I don't just want to be a part of your happiest moments. I want to be someone with whom you can be completely yourself."
+   </p>
+
+   <p>
+    Aur agar kabhi main apni feelings properly express na kar paun, toh please mere silence ko lack of love mat samajhna. Main bhi seekh raha hoon, better communicate karna, better understand karna aur tumhe woh happiness dena jo tum deserve karti ho.
+   </p>
+
+   <p>
+    Thank you for accepting that first request, for giving me your Instagram, for talking to me and for becoming someone I never knew I was going to need this much in my life.
+   </p>
+
+   <p class="opening">I love you, Anshu. More than my words can explain.</p>
+   <div class="signature">Forever yours, Pritam ♡</div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 6: THINGS I LOVE -->
+
+<section class="screen" id="page6">
+ <div class="content">
+  <div class="eyebrow">Chapter IV • Little things, endless feelings</div>
+  <h2 class="section-title">Reasons why<br><span class="script">it's you.</span></h2>
+
+  <div class="memory-card">
+   <span class="memory-number">01</span>
+   <h3>Your presence.</h3>
+   <p>Tumse baat karna kabhi-kabhi itna normal hota hai, but us normal moment mein bhi ek alag si happiness hoti hai. Tumhari presence hi kaafi hoti hai.</p>
+  </div>
+
+  <div class="memory-card">
+   <span class="memory-number">02</span>
+   <h3>Your little things.</h3>
+   <p>Tumhari random baatein, tumhara cute sa behaviour, tumhari silly moments... I don't think you realise how much these little things matter to me.</p>
+  </div>
+
+  <div class="memory-card">
+   <span class="memory-number">03</span>
+   <h3>The person you are.</h3>
+   <p>I love that you're your own person. Tumhari apni personality hai, apne dreams hain, apni choices hain. I want to support the person you want to become.</p>
+  </div>
+
+  <div class="memory-card">
+   <span class="memory-number">04</span>
+   <h3>Our little universe.</h3>
+   <p>Hamari random conversations, jokes, memories aur woh moments jo sirf hum dono samajhte hain. I wouldn't exchange these little memories for anything.</p>
+  </div>
+
+  <div class="quote">
+   "In a world full of temporary conversations, you became my favourite story."
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 7: BIRTHDAY WISH -->
+
+<section class="screen" id="page7">
+ <div class="content">
+  <div class="eyebrow">Chapter V • Her special day</div>
+  <div class="birthday-big">13</div>
+  <h2 class="script" style="font-size:65px">December</h2>
+  <div class="gold-line"></div>
+
+  <h2 class="section-title">Happy Birthday,<br><span class="script">Anshu!</span></h2>
+
+  <div class="letter-card">
+   <p class="opening">Aaj ka din sirf tumhara hai...</p>
+
+   <p>
+    Happiest birthday to the girl who unknowingly became such a beautiful part of my life. ❤️
+   </p>
+
+   <p>
+    Meri dua hai ki tumhari life mein itni khushiyan aayein ki tumhe kabhi apni smile ki wajah dhoondhni na pade. Tumhare saare dreams dheere-dheere reality banein, tumhe woh opportunities milein jinki tumne kabhi wish ki ho, aur tum hamesha khud par proud feel karo.
+   </p>
+
+   <p>
+    I hope this new chapter of your life brings you peace, beautiful memories, genuine people and countless reasons to smile. May you never have to shrink yourself to fit into someone else's expectations.
+   </p>
+
+   <p>
+    Aur haan, kabhi apne aap ko kam mat samajhna. You are worthy of happiness, respect, care and all the beautiful things life has to offer.
+   </p>
+
+   <p>
+    I hope one day jab tum apni life ke purane chapters dekho, toh tumhe yaad aaye ki tumne kitna grow kiya, kitna kuch achieve kiya aur kitni beautiful journey complete ki.
+   </p>
+
+   <p class="opening">
+    Keep smiling, keep growing, keep being you.
+   </p>
+
+   <div class="signature">Happy Birthday, My Love ♡</div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 8: POETIC PAGE -->
+
+<section class="screen" id="page8">
+ <div class="content">
+  <div class="eyebrow">A few words that belong to you</div>
+
+  <h2 class="section-title">If I could<br><span class="script">write you into words...</span></h2>
+
+  <div class="gold-line"></div>
+
+  <p class="quote">
+   "Tum meri life ki woh kahaani nahi ho jiska end mujhe pata hai...
+   <br>
+   Tum woh kahaani ho jise main har din naye emotions ke saath jeena chahta hoon."
+  </p>
+
+  <div class="gold-line"></div>
+
+  <p class="quote">
+   "I never planned to find someone like you. Maybe that's what makes our story so special — the most meaningful things sometimes arrive without an invitation."
+  </p>
+
+  <div class="gold-line"></div>
+
+  <p class="quote">
+   "Agar kabhi duniya bohot loud lage, toh yaad rakhna ki tumhe har kisi ko explain karne ki zarurat nahi. You deserve to be understood, not constantly questioned."
+  </p>
+
+  <div class="gold-line"></div>
+
+  <p class="quote">
+   "I can't promise a life without difficult days. But I hope we always find reasons to choose kindness, honesty and each other."
+  </p>
+
+  <div class="gold-line"></div>
+
+  <p class="body-text">
+   Some feelings don't need perfect sentences. They just need an honest heart.
+  </p>
+ </div>
+</section>
+
+<!-- PAGE 9: FINAL SURPRISE -->
+
+<section class="screen" id="page9">
+ <div class="content">
+  <div class="eyebrow">The last page • But never the last feeling</div>
+
+  <span class="final-heart">♡</span>
+
+  <h2 class="section-title">And finally...</h2>
+
+  <h1 class="hero-title script" style="font-size:clamp(65px,12vw,105px)">
+   I love you.
+  </h1>
+
+  <div class="gold-line"></div>
+
+  <p class="body-text">
+   Anshu, agar tum yahan tak aayi ho, toh bas ek last baat kehna chahta hoon.
+  </p>
+
+  <p class="quote">
+   "Mujhe nahi pata life humein kitne naye chapters dikhayegi, kitne naye experiences milenge, but I know one thing — meeting you is a memory I'll always be grateful for."
+  </p>
+
+  <p class="body-text">
+   Thank you for being a part of my life. Thank you for being you.
+   <br><br>
+   Once again, happiest birthday, my favourite human.
+  </p>
+
+  <h2 class="script" style="font-size:45px;color:var(--gold);margin-top:30px">
+   With all my love,
+  </h2>
+
+  <h2 style="font-family:'Cormorant Garamond';font-size:32px">
+   Pritam ♡
+  </h2>
+
+  <button class="main-btn" onclick="celebrate()">ONE LAST SURPRISE ✨</button>
+
+  <p class="small-note" id="finalMessage" style="margin-top:20px"></p>
+
+ </div>
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="nav">
+ <button id="prev" class="hidden" onclick="changePage(-1)">← BACK</button>
+ <button id="next" class="hidden" onclick="changePage(1)">CONTINUE →</button>
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 9;
+let envelopeOpened = false;
+
+function openEnvelope() {
+  if (envelopeOpened) {
+    changePage(1);
+    return;
+  }
+
+  envelopeOpened = true;
+  document.getElementById('envelope').classList.add('open');
+
+  setTimeout(() => {
+    changePage(1);
+  }, 1500);
+}
+
+function changePage(direction) {
+  const nextPage = currentPage + direction;
+
+  if (nextPage < 1 || nextPage > totalPages) return;
+
+  document.getElementById('page' + currentPage).classList.remove('active');
+
+  currentPage = nextPage;
+
+  const next = document.getElementById('page' + currentPage);
+  next.classList.add('active');
+
+  document.getElementById('pageNumber').textContent =
+    String(currentPage).padStart(2,'0') + ' / ' +
+    String(totalPages).padStart(2,'0');
+
+  document.getElementById('progress').style.width =
+    (currentPage / totalPages * 100) + '%';
+
+  document.getElementById('prev').classList.toggle('hidden', currentPage === 1);
+  document.getElementById('next').classList.toggle('hidden', currentPage === totalPages);
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.scrollTop = 0;
+  });
+
+  window.scrollTo(0,0);
+}
+
+function updateCountdown() {
+  // Birthday: 13 December 2026, local time
+  let now = new Date();
+  let target = new Date(2026, 11, 13, 0, 0, 0);
+
+  // If the birthday has passed, count towards next year's birthday
+  if (now >= target) {
+    target = new Date(2027, 11, 13, 0, 0, 0);
+  }
+
+  let diff = target - now;
+
+  const d = Math.floor(diff / (1000*60*60*24));
+  const h = Math.floor((diff / (1000*60*60)) % 24);
+  const m = Math.floor((diff / (1000*60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById('days').textContent = String(d).padStart(2,'0');
+  document.getElementById('hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+
+  if (now.toDateString() === new Date(2026,11,13).toDateString()) {
+    document.getElementById('countdownMessage').textContent =
+      "IT'S YOUR DAY, ANSHU! HAPPY BIRTHDAY! ♡";
+  }
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function createParticles() {
+  const container = document.getElementById('particles');
+  const symbols = ['♡','✧','♥','✦','⋆'];
+
+  for(let i=0; i<28; i++) {
+    let particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    particle.style.left = Math.random()*100 + '%';
+    particle.style.fontSize = (10 + Math.random()*15) + 'px';
+    particle.style.animationDuration = (10 + Math.random()*16) + 's';
+    particle.style.animationDelay = (Math.random()*15) + 's';
+    container.appendChild(particle);
+  }
+}
+
+createParticles();
+
+function celebrate() {
+  const container = document.getElementById('particles');
+
+  for(let i=0;i<70;i++) {
+    let heart = document.createElement('div');
+    heart.className = 'particle';
+    heart.textContent = ['♥','♡','✧','✦','✨'][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random()*100 + '%';
+    heart.style.fontSize = (14+Math.random()*20)+'px';
+    heart.style.animationDuration = (3+Math.random()*5)+'s';
+    heart.style.animationDelay = (Math.random()*2)+'s';
+    container.appendChild(heart);
+  }
+
+  document.getElementById('finalMessage').textContent =
+    "One more time... HAPPY BIRTHDAY ANSHU! YOU ARE SO LOVED. ♡";
+}
+</script>
+
+</body>
+</html>
